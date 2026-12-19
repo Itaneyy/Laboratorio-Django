@@ -1,0 +1,60 @@
+{% load static %}
+{% load django_bootstrap5 %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo_aba %}Laboratório de Equipamentos{% endblock %}</title>
+    {% bootstrap_css %}
+</head>
+<body>
+    <header class="container py-3 ">
+        <!-- Complete a área de login/logout e o menu conforme a avaliação. -->
+        <div class ='d-flex gap-3'>
+        <h3><a href="{%url 'equipamentos:principal'%}"  class='text-decoration-none'>Laboratório de Equipamentos</a></h3>
+           {% if user.is_authenticated %}
+
+       
+            
+    
+      <p>Olá, {{ user.username }}!</p>
+
+      <form action="{% url 'sistema:logout' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn btn-outline-danger ml-0">Sair</button>
+      </form>
+
+      {% else %}
+      <a href="{% url 'sistema:login' %}" class="btn btn-outline-primary " >
+        Entrar
+      </a>
+      {% endif %}
+    </div>
+
+    <nav class ='nav nav-bar gap-3 '>
+      <a class='text-decoration-none' href="{%url 'equipamentos:principal'%}">Inicio</a>
+      <a class='text-decoration-none' href="{%url 'equipamentos:lista'%}">Equipamentos</a>
+      <a class='text-decoration-none' href="{%url 'equipamentos:minhas_solicitacoes'%}">Minhas solicitações</a>
+    
+      
+    </nav>
+    
+
+
+    </header>
+
+    <main class="container">
+        <h1>{% block titulo_pagina %}{% endblock %}</h1>
+        {% block conteudo %}{% endblock %}
+    </main>
+
+    <footer class="m-3 mb-0 mt-5">
+      <hr>
+      <p>
+        Laboratório de Equipamentos ©  {% now "Y" %}
+      </p>
+    </footer>
+    {% bootstrap_javascript %}
+</body>
+</html>

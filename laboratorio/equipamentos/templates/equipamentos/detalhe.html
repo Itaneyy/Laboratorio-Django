@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block titulo_pagina %}{{ equipamento.nome }}{% endblock titulo_pagina %}
+
+{% block conteudo %}
+<p><strong>Categoria:</strong> {{ equipamento.categoria.nome }}</p>
+<p><strong>Descrição:</strong> {{ equipamento.descricao }}</p>
+<p><strong>Situação:</strong>
+  {% if equipamento.disponivel %}Disponível{% else %}Indisponível{% endif %}
+</p>
+
+<div class="d-flex gap-2">
+  {% if equipamento.disponivel %}
+    <a href="{% url 'equipamentos:solicitar' equipamento.id %}" class="btn btn-primary">Solicitar equipamento</a>
+  {% endif %}
+  <a href="{% url 'equipamentos:lista' %}" class="btn btn-outline-secondary">Voltar à lista</a>
+</div>
+{% endblock conteudo %}

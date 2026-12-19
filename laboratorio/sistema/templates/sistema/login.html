@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block titulo_pagina %}Login{% endblock %}
+
+{% block conteudo %}
+<form method="post">
+    {% csrf_token %}
+
+    {% bootstrap_form form %}
+
+    <button type="submit" class="btn btn-primary">
+        Entrar
+    </button>
+</form>
+{% endblock %}

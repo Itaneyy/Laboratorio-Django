@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block titulo_pagina %}Solicitar equipamento{% endblock titulo_pagina %}
+
+{% block conteudo %}
+<p>Equipamento: <strong>{{ equipamento.nome }}</strong></p>
+
+<form method="post" class="d-flex gap-2">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-primary">Confirmar Solicitação</button>
+  <a href="{% url 'equipamentos:detalhe' equipamento.id %}" class="btn btn-outline-secondary">Voltar aos detalhes</a>
+</form>
+{% endblock conteudo %}

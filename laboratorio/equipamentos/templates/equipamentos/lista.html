@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block titulo_pagina %}Equipamentos disponíveis{% endblock titulo_pagina %}
+
+{% block conteudo %}
+<form method="get" action="{% url 'equipamentos:lista' %}" class="mb-3">
+  <label for="categoria" class="form-label">Categoria</label>
+  <div class="d-flex gap-2">
+    <select name="categoria" id="categoria" class="form-select">
+      <option value="">Todas as categorias</option>
+      {% for categoria in categorias %}
+        <option value="{{ categoria.id }}"
+          {% if categoria_selecionada == categoria.id|stringformat:"s" %}selected{% endif %}>
+          {{ categoria.nome }}
+        </option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primary">Filtrar</button>
+  </div>
+</form>
+
+{% if lista %}
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Categoria</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for equipamento in lista %}
+    <tr>
+      <td><a href="{% url 'equipamentos:detalhe' equipamento.id %}">{{ equipamento.nome }}</a></td>
+      <td>{{ equipamento.categoria.nome }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="alert alert-warning" role="alert">
+  Nenhum equipamento encontrado.
+</div>
+{% endif %}
+
+<a href="{% url 'equipamentos:principal' %}" class="btn btn-outline-secondary">Voltar à página principal</a>
+{% endblock conteudo %}

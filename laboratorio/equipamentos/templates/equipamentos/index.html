@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo_pagina %} Laboratório de equipamentos{% endblock titulo_pagina%}
+ {% block conteudo %}
+<p class="mt-0 mb-5">
+  Consulte os equipamentos do Laboratório de registre a solicitação de interesse
+</p>
+<h5>Equipamentos recentes</h5>
+
+<div class="d-inline-flex gap-3">
+
+  {% for item in lista %}
+  <div class="card" style="width: 20rem">
+    <div class="card-body">
+    <h5 class="card-title">{{item.nome}}</h5>
+    <p class="card-text">Categoria: {{item.categoria}}</p>
+    <a href="{% url 'equipamentos:detalhe' item.id %}" class="btn btn-primary">Ver detalhes</a>
+  </div>
+</div>
+{% empty %}
+<div class="alert alert-warning" role="alert">
+  <p>Nenhum equipamento disponível!</p>
+</div>
+{% endfor %}
+</div>
+<br>
+<a href="{%url 'equipamentos:lista'%}" class="btn btn-outline-primary mt-3"> Ver todos os equipamentos</a>
+
+
+
+{% endblock conteudo%}
