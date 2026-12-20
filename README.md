@@ -11,11 +11,11 @@ Aplicação web desenvolvida com **Django** para organizar a solicitação de eq
 
 ---
 
-## 📖 Sobre o projeto
+##  Sobre o projeto
 
 Este projeto foi o **trabalho final desenvolvido para uma disciplina da faculdade**. A proposta era construir, do zero, um sistema web completo com Django, passando por modelagem de dados, autenticação, controle de acesso por grupos e permissões, templates reaproveitáveis e painel administrativo.
 
-### 💡 A ideia
+###  A ideia
 
 Laboratórios costumam controlar o empréstimo de equipamentos (câmeras, projetores, notebooks, impressoras 3D...) por mensagens, planilhas ou papel. A intenção do sistema é centralizar isso:
 
@@ -24,7 +24,7 @@ Laboratórios costumam controlar o empréstimo de equipamentos (câmeras, projet
 
 ---
 
-## ✨ Funcionalidades
+##  Funcionalidades
 
 | Funcionalidade | Rota | Nome da rota | Acesso |
 |---|---|---|---|
@@ -48,7 +48,7 @@ Laboratórios costumam controlar o empréstimo de equipamentos (câmeras, projet
 
 ---
 
-## 🔐 Grupos e permissões
+##  Grupos e permissões
 
 O sistema não define papéis "na mão" dentro do código. Ele usa o mecanismo nativo de **grupos e permissões do Django**: cada grupo reúne um conjunto de permissões, e cada usuário recebe as permissões dos grupos aos quais pertence. As views verificam essas permissões com `@permission_required`, então para mudar quem pode fazer o quê basta editar os grupos no Admin, sem mexer no código.
 
@@ -66,11 +66,11 @@ Em outras palavras:
 - **Consulta** é um perfil somente leitura. Possui apenas `view_solicitacao`: acompanha as solicitações, mas ao tentar solicitar um equipamento recebe o acesso negado.
 - **Sem grupo** representa um usuário autenticado que ainda não recebeu nenhuma permissão. Está logado, mas não pode solicitar nem ver solicitações.
 
-> 💡 Os usuários de teste **não devem ser superusuários**. Um superusuário ignora o sistema de permissões e tem acesso a tudo, o que esconderia o comportamento real dos grupos.
+>  Os usuários de teste **não devem ser superusuários**. Um superusuário ignora o sistema de permissões e tem acesso a tudo, o que esconderia o comportamento real dos grupos.
 
 ---
 
-## 🚦 Comportamento de acesso
+##  Comportamento de acesso
 
 O acesso às páginas depende de dois fatores: se o usuário está **autenticado** e se possui a **permissão** necessária.
 
@@ -92,7 +92,7 @@ Detalhes do fluxo:
 
 ---
 
-## 🗂️ Modelos de dados
+##  Modelos de dados
 
 ```
 Categoria ──< Equipamento ──< Solicitacao >── User (Django)
@@ -105,7 +105,7 @@ Categoria ──< Equipamento ──< Solicitacao >── User (Django)
 
 ---
 
-## 🛠️ Tecnologias utilizadas
+##  Tecnologias utilizadas
 
 - **Python 3.10+**
 - **Django 5.2**
@@ -115,7 +115,7 @@ Categoria ──< Equipamento ──< Solicitacao >── User (Django)
 
 ---
 
-## 📁 Estrutura do projeto
+##  Estrutura do projeto
 
 ```
 laboratorio/
@@ -138,7 +138,7 @@ laboratorio/
 
 ---
 
-## 🚀 Como executar
+##  Como executar
 
 ### 1. Pré-requisitos
 
@@ -222,13 +222,13 @@ Acesse:
 
 ---
 
-## 🧭 Primeiros passos após a instalação
+##  Primeiros passos após a instalação
 
 O banco começa vazio, então para cadastrar os dados iniciais você pode usar o django admin e criar   **Usuários, grupos, categorias e equipamentos** (`admin/`), pois o sistema não possui telas de cadastro para eles. Também seria possível inserir esses dados diretamente no MySQL, mas o Admin é bem mais prático e seguro (por exemplo, ele já cuida do *hash* das senhas dos usuários, algo que um `INSERT` manual não faz).
 
 ---
 
-## 🎓 O que aprendi e utilizei neste projeto
+##  O que aprendi e utilizei neste projeto
 
 - Django e arquitetura
 - Banco de dados e modelagem, uso de ORM
@@ -239,7 +239,7 @@ O banco começa vazio, então para cadastrar os dados iniciais você pode usar o
 
 ---
 
-## ⚠️ Limitações e escopo
+##  Limitações e escopo
 
 Este projeto tem um escopo propositalmente enxuto. Ele foi pensado para praticar os fundamentos do Django, e não para ser um sistema completo de gestão de laboratório. O que **não** faz parte dele:
 
