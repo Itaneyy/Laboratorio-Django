@@ -31,7 +31,7 @@ Laboratórios costumam controlar o empréstimo de equipamentos (câmeras, projet
 | Lista de equipamentos disponíveis, com filtro por categoria | `/equipamentos/` | `equipamentos:lista` | Público |
 | Detalhes do equipamento | `/equipamentos/<id>` | `equipamentos:detalhe` | Público |
 | Solicitar equipamento | `/equipamentos/<id>/solicitar` | `equipamentos:solicitar` | Login + permissão de **adicionar** solicitação |
-| Minhas solicitações | `minhas-solicitacoes/` | `equipamentos:minhas_solicitacoes` | Login + permissão de **visualizar** solicitação |
+| Minhas solicitações | `/minhas-solicitacoes/` | `equipamentos:minhas_solicitacoes` | Login + permissão de **visualizar** solicitação |
 | Login / Logout (logout via `POST`) | `/login/` · `/logout/` | `sistema:login` · `sistema:logout` | Público / autenticado |
 | Painel administrativo | `/admin/` | — | Administradores |
 
