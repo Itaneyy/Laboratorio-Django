@@ -1,7 +1,7 @@
 # Laboratorio-Django
 
 ## Laboratório de Equipamentos
- ---
+
 Aplicação web desenvolvida com **Django** para organizar a solicitação de equipamentos de um laboratório. Qualquer pessoa pode consultar os equipamentos disponíveis, e usuários autenticados (com a permissão adequada) registram solicitações de interesse, que depois podem ser acompanhadas na própria plataforma.
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
@@ -223,34 +223,18 @@ Acesse:
 
 ## 🧭 Primeiros passos após a instalação
 
-O banco começa vazio, então é preciso cadastrar os dados iniciais. **Usuários, grupos, categorias e equipamentos são cadastrados pelo Django Admin** (`/admin/`), pois o sistema não possui telas de cadastro para eles. Também seria possível inserir esses dados diretamente no MySQL, mas o Admin é bem mais prático e seguro (por exemplo, ele já cuida do *hash* das senhas dos usuários, algo que um `INSERT` manual não faz).
-
-Siga esta ordem:
-
-1. **Grupos** → crie os dois grupos e atribua as permissões:
-   - `Solicitantes`: *Can add solicitação* e *Can view solicitação*
-   - `Consulta`: *Can view solicitação*
-2. **Usuários** → crie (sem marcar "superusuário"):
-   - um usuário no grupo **Solicitantes**
-   - um usuário no grupo **Consulta**
-   - um usuário **sem grupo** (para testar a página 403)
-3. **Categorias** → pelo menos duas (ex.: *Audiovisual*, *Informática*).
-4. **Equipamentos** → alguns equipamentos distribuídos entre as categorias, incluindo **ao menos um indisponível**.
-5. **Solicitações** → crie algumas e marque uma como **atendida** para ver os dois estados (Pendente / Atendida).
-
+O banco começa vazio, então para cadastrar os dados iniciais você pode usar o django admin e criar   **Usuários, grupos, categorias e equipamentos** (`admin/`), pois o sistema não possui telas de cadastro para eles. Também seria possível inserir esses dados diretamente no MySQL, mas o Admin é bem mais prático e seguro (por exemplo, ele já cuida do *hash* das senhas dos usuários, algo que um `INSERT` manual não faz).
 
 ---
 
 ## 🎓 O que aprendi e utilizei neste projeto
 
 - Django e arquitetura
-- Banco de dados e modelagem, uso de orm
+- Banco de dados e modelagem, uso de ORM
 - Autenticação e autorização
 - Views e regras de negócio
 - Templates e interface
 - Django Admin
-
-
 ---
 
 ## ⚠️ Limitações e escopo
