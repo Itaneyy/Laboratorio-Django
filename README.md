@@ -13,7 +13,8 @@ Aplicação web desenvolvida com **Django** para organizar a solicitação de eq
 
 ## 📖 Sobre o projeto
 
-Este projeto foi o **trabalho final desenvolvida para uma disciplina da faculdade**. A proposta era construir, do zero, um sistema web completo com Django, passando por modelagem de dados, autenticação, controle de acesso por grupos e permissões, templates reaproveitáveis e painel administrativo.
+Este projeto foi o **trabalho final desenvolvido para uma disciplina da faculdade**. A proposta era construir, do zero, um sistema web completo com Django, passando por modelagem de dados, autenticação, controle de acesso por grupos e permissões, templates reaproveitáveis e painel administrativo.
+
 ### 💡 A ideia
 
 Laboratórios costumam controlar o empréstimo de equipamentos (câmeras, projetores, notebooks, impressoras 3D...) por mensagens, planilhas ou papel. A intenção do sistema é centralizar isso:
@@ -106,7 +107,7 @@ Categoria ──< Equipamento ──< Solicitacao >── User (Django)
 
 ## 🛠️ Tecnologias utilizadas
 
-- **Python 3.15+**
+- **Python 3.10+**
 - **Django 5.2**
 - **MySQL** (via `mysqlclient`)
 - **Bootstrap 5** (via `django-bootstrap-v5`)
@@ -150,11 +151,11 @@ Instale na sua máquina:
 ### 2. Clonar o repositório
 
 ```bash
-git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
-cd SEU-REPOSITORIO/laboratorio
+git clone https://github.com/Itaneyy/Laboratorio-Django
+cd Laboratorio-Django/laboratorio
 ```
 
-### 4. Instalar as dependências
+### 3. Instalar as dependências
 
 ```bash
 pip install django==5.2.* mysqlclient django-bootstrap-v5
@@ -166,7 +167,7 @@ pip install django==5.2.* mysqlclient django-bootstrap-v5
 | `mysqlclient` | Driver de conexão com o MySQL |
 | `django-bootstrap-v5` | Integração do Bootstrap 5 com os templates (app `django_bootstrap5`) |
 
-### 5. Configurar o banco de dados
+### 4. Configurar o banco de dados
 
 Acesse o MySQL e crie o banco de dados:
 
@@ -189,12 +190,12 @@ DATABASES = {
 }
 ```
 
-Para a conexão funcionar, substituia **SEU-USUARIO** e **SUA-SENHA** pelo seu usuário e senha para se conectar ao mysql 
+Para a conexão funcionar, substitua **SEU-USUARIO** e **SUA-SENHA** pelo seu usuário e senha para se conectar ao MySQL
 
 
 > Esses dados servem apenas para ambiente de desenvolvimento local.
 
-### 6. Aplicar as migrations
+### 5. Aplicar as migrations
 
 Os arquivos de migration já acompanham o projeto:
 
@@ -202,13 +203,13 @@ Os arquivos de migration já acompanham o projeto:
 python manage.py migrate
 ```
 
-### 7. Criar um superusuário (para acessar o Admin)
+### 6. Criar um superusuário (para acessar o Admin)
 
 ```bash
 python manage.py createsuperuser
 ```
 
-### 8. Iniciar o servidor
+### 7. Iniciar o servidor
 
 ```bash
 python manage.py runserver
@@ -235,6 +236,7 @@ O banco começa vazio, então para cadastrar os dados iniciais você pode usar o
 - Views e regras de negócio
 - Templates e interface
 - Django Admin
+
 ---
 
 ## ⚠️ Limitações e escopo
@@ -250,10 +252,9 @@ Este projeto tem um escopo propositalmente enxuto. Ele foi pensado para praticar
 - **Atender uma solicitação é uma ação do Admin.** Marcar uma solicitação como "atendida" é feito no painel administrativo; não há tela própria para isso nem notificação ao usuário.
 - **Não há tela para cancelar ou editar solicitações** pelo lado do usuário.
 - **Configuração voltada a desenvolvimento local**: `DEBUG` ligado, credenciais e `SECRET_KEY` no próprio `settings.py` e sem preparação para produção.
+
 ---
 
-
 Desenvolvido por **Itaney**.
-
 
 ---
